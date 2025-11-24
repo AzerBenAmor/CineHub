@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CommandePanier{% endblock %}
+
+{% block body %}
+    <h1>CommandePanier</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ commande_panier.id }}</td>
+            </tr>
+            <tr>
+                <th>IdCommande</th>
+                <td>{{ commande_panier.idCommande }}</td>
+            </tr>
+            <tr>
+                <th>IdProduit</th>
+                <td>{{ commande_panier.idProduit }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_commande_panier_index') }}">back to list</a>
+
+    <a href="{{ path('app_commande_panier_edit', {'id': commande_panier.id}) }}">edit</a>
+
+    {{ include('commande_panier/_delete_form.html.twig') }}
+{% endblock %}

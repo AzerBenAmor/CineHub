@@ -1,0 +1,74 @@
+{# templates/send_sms.html.twig #}
+
+{% extends 'baseFrontOffice.html.twig' %}
+
+{% block title %}Envoyer un SMS{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card mt-5 shadow"> {# Ajout de l'ombre à la carte pour un aspect tridimensionnel #}
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="text-center">Envoyer un SMS</h3>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" action="{{ path('send_sms') }}" class="border p-4 rounded"> {# Ajout des classes pour le cadre #}
+                            <div class="form-group ">
+                                <label for="number bg-primary bg-text-yellow">Numéro de téléphone :</label>
+                                <input type="text" name="number" id="number" class="form-control" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="name">Nom de l'expéditeur :</label>
+                                <input type="text" name="name" id="name" class="form-control" required>
+                            </div>
+                          
+                            <button type="submit" class="btn btn-primary btn-block mt-3">Envoyer le SMS</button>
+                        </form>
+                    </div>
+                </div>
+                {% if smsSent %}
+                   <div class="alert alert-success mt-3 text-center" role="alert">
+                       Le SMS a été envoyé avec succès.
+                   </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+<div class="col-md-6">
+                <a href="{{ path('app_payement') }}" class="btn btn-primary" style="margin-top: 10px;">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </a>
+            </div>
+        </div>
+
+    <style>
+      .card {
+          border: none; /* Suppression de la bordure de la carte */
+      }
+
+      .card-body {
+          padding: 2rem; /* Augmentation de la marge interne */
+      }
+
+      .btn-primary {
+          background-color: #007bff; /* Couleur de fond du bouton */
+          border-color: #007bff; /* Couleur de la bordure du bouton */
+      }
+
+      .btn-primary:hover {
+          background-color: #0069d9; /* Couleur de fond au survol */
+          border-color: #0062cc; /* Couleur de la bordure au survol */
+      }
+
+      .btn-primary:focus {
+          box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5); /* Effet de focus */
+      }
+
+      .alert {
+          padding: 1rem; /* Espacement intérieur */
+      }
+    </style>
+{% endblock %}

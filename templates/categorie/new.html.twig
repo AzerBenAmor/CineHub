@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Categorie{% endblock %}
+
+{% block body %}
+    <h1>Create new Categorie</h1>
+
+    {{ include('categorie/_form.html.twig') }}
+{% for message in app.flashes('add') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+
+    <div class="col-md-6">
+                <a href="{{ path('app_categorie_index') }}" class="btn btn-primary" style="margin-top: 10px;">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+{% endblock %}

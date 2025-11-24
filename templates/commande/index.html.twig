@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste Commande {% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css1/table.css') }}">
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1 class="my-4">Liste Commande </h1>
+
+           <input class="form-control" id="searchInput" type="text" name="search" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+</br>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                    
+                        <th scope="col">Type</th>
+                        <th scope="col">Prix</th>
+                        <th scope="col">Etat</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Prenom</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+             <tbody>
+    {% for commande in commandes %}
+        <tr>
+            <td>{{ commande.type }}</td>
+            <td>{{ commande.prix }}</td>
+            <td>{{ commande.etat }}</td>
+            <td>
+    {% if commande.user is not null %}
+        {{ commande.user.nom }}
+    {% else %}
+        Utilisateur non défini
+    {% endif %}
+</td>
+
+           <td>
+    {% if commande.user is not null %}
+        {{ commande.user.prenom }}
+    {% else %}
+        Utilisateur non défini
+    {% endif %}
+</td>
+
+        <td>
+    {% if commande.user is not null %}
+        {{ commande.user.email }}
+    {% else %}
+        Utilisateur non défini
+    {% endif %}
+</td>
+
+            <td>
+                <div class="btn-group" role="group" aria-label="Actions">
+                    <a href="{{ path('app_commande_show', {'idCommande': commande.idCommande}) }}" class="btn btn-info btn-sm"><i class="fas fa-edit"></i> voir</a>
+                    {{ include('commande/_delete_form.html.twig') }}
+                </div>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">No records found</td>
+        </tr>
+    {% endfor %}
+</tbody>
+
+            </table>
+        </div>
+    </div>
+        <!-- Custom Pagination Design -->
+<script src="{{ asset('https://code.jquery.com/jquery-3.5.1.min.js') }}"></script>
+  <script>
+ 
+  
+var delayTimer;
+
+$(document).ready(function() {
+    $('#searchInput').on('keyup', function() {
+        clearTimeout(delayTimer);
+        delayTimer = setTimeout(function() {
+            var query = $('#searchInput').val();
+            console.log(query);
+            $.ajax({
+                url: '{{ path('backrechercheAjax') }}',
+                type: 'GET',
+                data: { q: query },
+                success: function(response) {
+                    console.log(response);
+                    $('#tableBodyPlaceholder').html($(response).find('#tableBodyPlaceholder').html());
+                }
+            });
+        }, ); // Delay of 300 milliseconds
+    });
+});
+
+
+</script>
+{% endblock %}

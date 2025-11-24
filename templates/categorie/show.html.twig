@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Categorie{% endblock %}
+
+{% block body %}
+    <h1>Categorie</h1>
+
+    <table class="table ">
+        <tbody>
+            <tr>
+                <th>IdCategori</th>
+                <td>{{ categorie.idCategori }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ categorie.description }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+   </div>
+            <div class="col-md-6">
+                <a href="{{ path('app_categorie_index') }}" class="btn btn-primary" style="margin-top: 10px;">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+            </div>
+        <div class="col-md-6">
+<br>
+    {{ include('categorie/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

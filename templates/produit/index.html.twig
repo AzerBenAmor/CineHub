@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Produits{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css1/table.css') }}">
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="..." crossorigin="anonymous">
+
+{% endblock %}
+
+{% block body %}
+<head>
+    
+{% for message in app.flashes('del') %}
+    <div class="alert alert-danger">{{ message }}</div>
+{% endfor %}
+
+
+</head>
+    <div class="container">
+    <div class ="row">
+        <h1>Liste des Produits</h1>
+        </div>
+
+        <a href="{{ path('app_produit_new') }}" class="btn btn-success mb-3">
+            <i class="fas fa-plus"></i> Ajouter un produit
+        </a>
+
+        </br>
+ 
+       <input class="form-control" id="searchInput" type="text" name="search" placeholder="Search for..." aria-label="Search for..." aria-describedby="btnNavbarSearch" />
+</br>
+<a href="{{ path('triespc') }}"><i class="btn btn-danger" data-feather="arrow-down"></i>Nom Ascendant</a>
+    <a href="{{ path('triespcDESC') }}"><i class="btn btn-danger" data-feather="arrow-down"></i>Nom Desendent</a>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Nom</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Prix</th>
+                    <th scope="col">Quantité</th>
+                   
+                    <th scope="col">Image</th>
+                    
+                    <th scope="col">Certifié</th>
+                    
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if produits is empty %}
+                <tr>
+                    <td colspan="9">Aucun produit trouvé</td>
+                </tr>
+            {% else %}
+                {% for produit in produits %}
+                    <tr>
+                        <td>{{ produit.nom }}</td>
+                        <td>{{ produit.description }}</td>
+                        <td>{{ produit.prix }}</td>
+                        <td>{{ produit.quantite }}</td>
+                      
+                        <td>
+                            {% if produit.image %}
+                                <img src="{{ asset('uploads/images/' ~ produit.image) }}" alt="{{ produit.image }}" class="img-thumbnail" style="max-width: 100px;">
+                            {% else %}
+                                Aucune image
+                            {% endif %}
+                        </td>
+
+                        <td>{{ produit.certif ? 'Oui' : 'Non' }}</td>
+                        <td>
+                            <a href="{{ path('app_produit_show', {'idp': produit.idp}) }}" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> Voir
+                            </a>
+                            <a href="{{ path('app_produit_edit', {'idp': produit.idp}) }}" class="btn btn-warning">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+                             <!-- Bouton Supprimer -->
+        <div class="mt-3">
+            {{ include('produit/supprimer.html.twig') }}
+        </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+<script src="{{ asset('https://code.jquery.com/jquery-3.5.1.min.js') }}"></script>
+  <script>
+ 
+  
+var delayTimer;
+
+$(document).ready(function() {
+    $('#searchInput').on('keyup', function() {
+        clearTimeout(delayTimer);
+        delayTimer = setTimeout(function() {
+            var query = $('#searchInput').val();
+            console.log(query);
+            $.ajax({
+                url: '{{ path('backrechercheAjax') }}',
+                type: 'GET',
+                data: { q: query },
+                success: function(response) {
+                    console.log(response);
+                    $('#tableBodyPlaceholder').html($(response).find('#tableBodyPlaceholder').html());
+                }
+            });
+        }, ); // Delay of 300 milliseconds
+    });
+});
+
+
+</script>
+{% endblock %}

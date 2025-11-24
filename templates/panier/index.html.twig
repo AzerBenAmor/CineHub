@@ -1,0 +1,56 @@
+{% extends 'baseFrontOffice.html.twig' %}
+
+{% block title %}Panier index{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="..." crossorigin="anonymous">
+{% endblock %}
+
+{% block body %}
+
+    <h1>Panier index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Prix</th>
+               
+                <th>Image</th>
+                <th>Certif</th>
+                
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for panier in paniers %}
+            <tr>
+                <td>{{ panier.idPanier }}</td>
+                <td>{{ panier.produit.nom }}</td>
+                <td>{{ panier.produit.prix }}</td>
+                
+                <td><img src="{{ asset('uploads/images/' ~ panier.produit.image) }}" alt="Image Produit" width="100"></td>
+                <td>{{ panier.produit.certif }}</td>
+                
+                <td>{{ include('panier/_delete_form.html.twig') }}</td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Aucun enregistrement trouvé</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  
+    <a href="{{ path('app_produit_card') }}" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Retourner</a>
+    <a href="{{ path('app_commande_new') }}" class="btn btn-primary"><i class="fas fa-credit-card"></i> <td> Total
+                        {% set total = 0 %}
+                        {% for panier in paniers %}
+                            {% set total = total + panier.produit.prix %}
+                        {% endfor %}
+                        {{ total }}
+                    </td></a>
+
+{% endblock %}

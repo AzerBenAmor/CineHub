@@ -1,0 +1,53 @@
+.card {
+    /* Autres styles */
+    background-color: #fff;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.card__date {
+    /* Autres styles */
+    background-color: #fff; /* Remplacez #colorValue par la valeur de votre couleur */
+}
+
+.card:hover {
+    box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.3);
+}
+
+.card:hover .card__thumb img {
+    opacity: 0.6;
+    transform: scale(1.2);
+}
+
+.card:hover .card__thumb {
+    height: 90px;
+}
+
+.card:hover .card__body {
+    height: 330px;
+}
+
+.card__description {
+    /* Autres styles */
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transition-delay: 0s;
+    transform: translateY(25px);
+}
+
+.card:hover .card__description {
+    opacity: 1;
+    transition-delay: 0.1s;
+    transform: translateY(0);
+}
+
+.card__title {
+    /* Autres styles */
+    color: #000;
+    font-weight: bold;
+}
+
+.card__subtitle {
+    /* Autres styles */
+    color: #000 /* Remplacez #colorValue par la valeur de votre couleur */
+}

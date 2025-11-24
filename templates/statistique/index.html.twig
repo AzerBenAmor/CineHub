@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="container">
+        <h1>Statistiques des produits par prix et quantité</h1>
+        <canvas id="produitsPrixChart" width="800" height="400"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var produitsPrix = {{ produitsPrixQuantite | json_encode| raw }};
+            var labels = produitsPrix.map(function (produit) { return produit.nom; });
+            var prices = produitsPrix.map(function (produit) { return produit.prix; });
+            var quantities = produitsPrix.map(function (produit) { return produit.quantite; });
+
+            var ctx = document.getElementById('produitsPrixChart').getContext('2d');
+            var produitsPrixChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Prix des produits',
+                        data: prices,
+                        backgroundColor: 'rgba(24, 162, 275, 0.5)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Quantité des produits',
+                        data: quantities,
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            }
+                        }],
+                        xAxes: [{
+                            ticks: {
+                                fontColor: 'rgba(255, 99, 132, 1)' // Couleur des étiquettes (noms de produits)
+                            }
+                        }]
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

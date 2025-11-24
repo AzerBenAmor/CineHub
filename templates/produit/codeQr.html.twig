@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Code QR du Produit{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Code QR du Produit</h1>
+    <div id="qrcode"></div>
+    <a href="#" id="download-btn" class="btn btn-primary mt-3">Télécharger le Code QR</a>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/@zxing/library@latest"></script>
+    <script>
+        // Récupérer les données du produit depuis le contexte Twig
+        var produitData = {{ produit | json_encode | raw }};
+
+        // Convertir les données en format texte pour le code QR
+        var qrText = JSON.stringify(produitData);
+
+        // Sélectionner l'élément canvas où afficher le code QR
+        var canvas = document.getElementById('qrcode');
+
+        // Générer le code QR avec ZXing.js
+        ZXing.toString(qrText, {width: 300, height: 300}).then(function (url) {
+            // Créer une image à partir de l'URL générée
+            var img = new Image();
+            img.src = url;
+
+            // Ajouter l'image générée au canvas
+            canvas.appendChild(img);
+        }).catch(function (err) {
+            console.error(err);
+        });
+
+        // Ajouter un gestionnaire d'événement au bouton de téléchargement
+        document.getElementById('download-btn').addEventListener('click', function () {
+            // Créer un lien de téléchargement avec les données de l'image
+            var link = document.createElement('a');
+            link.download = 'code_qr_produit.png';
+            link.href = canvas.children[0].src;
+            // Simuler un clic sur le lien pour démarrer le téléchargement
+            link.click();
+        });
+    </script>
+{% endblock %}

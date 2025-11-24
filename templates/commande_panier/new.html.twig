@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New CommandePanier{% endblock %}
+
+{% block body %}
+    <h1>Create new CommandePanier</h1>
+
+    {{ include('commande_panier/_form.html.twig') }}
+
+    <a href="{{ path('app_commande_panier_index') }}">back to list</a>
+{% endblock %}

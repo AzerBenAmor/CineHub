@@ -1,0 +1,19 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+
+when@test:
+    twig:
+        strict_variables: true
+
+    default_path: '%kernel.project_dir%/templates'
+    debug: '%kernel.debug%'
+    strict_variables: '%kernel.debug%'
+    form_themes: ['bootstrap_4_layout.html.twig']
+    
+    extensions:
+        - Twig\Extension\DebugExtension
+        - App\Twig\AppExtension
+    globals:
+        app_menu: '@App\Service\Menu'
+        controller: '@request_stack'
+        base64_encode: '@App\Twig\AppExtension::base64Encode' # Add this line

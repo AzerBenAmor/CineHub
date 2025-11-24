@@ -1,0 +1,88 @@
+{# {{ include('templateBackOffice/leftSideBar.html.twig') }} #}
+<div class="vertical-menu">
+	<div
+		data-simplebar class="h-100">
+		<!--- Sidemenu -->
+		<div
+			id="sidebar-menu">
+			<!-- Left Menu Start -->
+			<ul class="metismenu list-unstyled" id="side-menu">
+				<li class="menu-title" key="t-menu">Menu</li>
+
+				<li>
+					<a href="javascript: void(0);" class="waves-effect">
+						<i class="bx bx-home-circle"></i>
+						{# <span class="badge rounded-pill bg-info float-end">04</span> #}
+						<span key="t-dashboards">Gestion Film</span>
+					</a>
+					<ul class="sub-menu" aria-expanded="false">
+						<li>
+							<a href="#" key="t-default">Catégories</a>
+						</li>
+						<li>
+							<a href="#" key="t-default">Films</a>
+						</li>
+
+					</ul>
+				</li>
+				<li>
+					<a href="javascript: void(0);" class="waves-effect">
+						<i class="bx bx-home-circle"></i>
+						{# <span class="badge rounded-pill bg-info float-end">04</span> #}
+						<span key="t-dashboards">Gestion Evenements</span>
+					</a>
+					<ul class="sub-menu" aria-expanded="false">
+						<li>
+							<a href="#" key="t-default">Liste</a>
+						</li>
+						<li>
+							<a href="#" key="t-saas">Ajouter</a>
+						</li>
+
+					</ul>
+				</li>
+				<li>
+					<a href="javascript: void(0);" class="waves-effect">
+						<i class="bx bx-home-circle"></i>
+						{# <span class="badge rounded-pill bg-info float-end">04</span> #}
+						<span key="t-dashboards">Market Place</span>
+					</a>
+					<ul class="sub-menu" aria-expanded="false">
+						<li>
+							<a href="{{ path('app_produit_index') }}" key="t-default">Liste produit</a>
+						</li>
+						<li>
+							<a href="{{ path('app_statistique_index') }}"  key="t-saas">Statistique</a>
+						</li>
+					</ul>
+					<ul class="sub-menu" aria-expanded="false">
+						<li>
+							<a href="{{ path('app_categorie_index') }}" key="t-default">Liste Categorie</a>
+						</li>
+						<li>
+							<a href="{{ path('app_commande_index') }}" key="t-default">Liste Commande</a>
+						</li>
+					</ul>
+				</li>
+				<li>
+					<a href="javascript: void(0);" class="waves-effect">
+						<i class="bx bx-home-circle"></i>
+						{# <span class="badge rounded-pill bg-info float-end">04</span> #}
+						<span key="t-dashboards">Gestion Reservations </span>
+					</a>
+					<ul class="sub-menu" aria-expanded="false">
+						<li>
+							<a href="#" key="t-default">Liste</a>
+						</li>
+						<li>
+							<a href="#" key="t-saas">Ajouter Réservation/Siéges</a>
+						</li>
+					</ul>
+				</li>
+				
+
+			</ul>
+		</div>
+		<!-- Sidebar -->
+	</div>
+</div>

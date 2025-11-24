@@ -1,0 +1,40 @@
+{% extends 'baseFrontOffice.html.twig' %}
+
+{% block title %}Panier index{% endblock %}
+
+{% block stylesheets %}
+
+       {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css1/table.css') }}">
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="..." crossorigin="anonymous">
+
+{% endblock %}
+
+{% block body %}
+<body>
+    <div class="container">
+    <div class="container">
+        <h1>Message de Remerciement</h1>
+        <p>Cher <strong class ="text-warning"> Client</strong>,</p>
+        <p>Nous tenons à vous remercier sincèrement pour votre récent achat chez <strong class ="text-primary"> CinHub</strong>. Nous sommes ravis que vous ayez choisi notre produit/service et espérons qu'il répondra à toutes vos attentes.</p>
+        <p>Votre satisfaction est notre priorité absolue, et nous mettons tout en œuvre pour garantir une expérience client exceptionnelle à chaque étape de votre parcours avec nous.</p>
+        <p>Si vous avez la moindre question ou besoin d'assistance supplémentaire, n'hésitez pas à nous contacter à tout moment. Notre équipe est là pour vous aider et s'assurer que votre expérience avec [Nom de votre entreprise] soit aussi agréable que possible.</p>
+        <p>Encore une fois, merci de votre confiance en nous. Nous sommes impatients de vous servir à nouveau dans un proche avenir.</p>
+        <div class="signature">
+            <p>Meilleures salutations,</p>
+            <p>Merci de vous choisir le type d'envoye pour votre commande.</p>
+             <a href="{{ path('app_sms') }}" class="btn btn-primary mb-3">
+            <i class="fas fa-plus"></i> SMS
+        </a>
+         <a href="{{ path('app_email') }}" class="btn btn-primary mb-3">
+            <i class="fas fa-plus"></i> Email
+        </a>
+        </a>
+            <p>L'équipe de <strong class ="text-primary"> CinHub</strong></p>
+        </div>
+    </div>
+        <a href="{{ path('app_produit_card') }}" class="btn btn-secondary">Retourner</a>
+    </div>
+</body>
+{% endblock %}

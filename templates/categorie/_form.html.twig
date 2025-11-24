@@ -1,0 +1,11 @@
+<div class="container">
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+     <div class="form-group">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+        <div class="text-danger">{{ form_errors(form.description) }}</div>
+    </div>
+    <div >
+    <button class="btn btn-success"><i class="fas fa-plus"></i> {{ button_label|default('Ajouter') }}</button>
+</div>
+{{ form_end(form) }}

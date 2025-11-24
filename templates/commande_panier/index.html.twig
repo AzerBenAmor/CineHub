@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}CommandePanier index{% endblock %}
+
+{% block body %}
+    <h1>CommandePanier index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>IdCommande</th>
+                <th>IdProduit</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for commande_panier in commande_paniers %}
+            <tr>
+                <td>{{ commande_panier.id }}</td>
+                <td>{{ commande_panier.idCommande }}</td>
+                <td>{{ commande_panier.idProduit }}</td>
+                <td>
+                    <a href="{{ path('app_commande_panier_show', {'id': commande_panier.id}) }}">show</a>
+                    <a href="{{ path('app_commande_panier_edit', {'id': commande_panier.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_commande_panier_new') }}">Create new</a>
+{% endblock %}

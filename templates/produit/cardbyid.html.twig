@@ -1,0 +1,124 @@
+{% extends 'baseFrontOffice.html.twig' %}
+
+{% block title %}Détails du Produit{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css1/card.css') }}">
+    <style>
+        @import url(https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.min.css);
+
+        /* Ajouter une classe pour la largeur maximale de l'image */
+        .max-width-image {
+            max-width: 100%; /* Largeur maximale de l'image */
+        }
+
+        /* Couleur du texte pour le prix en bleu */
+        .price-text {
+            color: green;
+        }
+        .description-text{
+            color: blue;
+        }
+        .nom-text{
+            color: red;
+        }
+
+        /* Couleur du bouton "BUY NOW" en jaune */
+        .buy-now-button {
+            background-color: yellow;
+            color: black; /* Couleur du texte */
+        }
+
+        .buy-now-button:hover {
+            opacity: 1; /* Opacité au survol */
+            background-color: green;
+        }
+
+        /* Style pour la remise */
+        .discount {
+            color: red; /* Couleur rouge */
+            text-decoration: line-through; /* Texte barré */
+        }
+        
+        /* Style pour le texte de la remise */
+        .discount-text {
+            color: red; /* Couleur rouge */
+            font-weight: bold; /* Gras */
+            margin-top: 10px; /* Marge en haut */
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="min-w-screen min-h-screen bg-white flex items-center p-5 lg:p-10 overflow-hidden relative">
+    <div class="w-full max-w-6xl rounded bg-white shadow-xl p-10 lg:p-20 mx-auto text-black bg-opacity-800 relative md:text-left">
+        <div class="md:flex items-center -mx-10">
+            <div class="w-full md:w-1/2 px-10 mb-10 md:mb-0">
+                <div class="relative">
+                    {% if produit.image %}
+                        <!-- Ajouter la classe pour la largeur maximale de l'image -->
+                        <img src="{{ asset('uploads/images/' ~ produit.image) }}" class="w-full max-width-image relative z-10" alt="{{ produit.nom }}">
+                    {% endif %}
+                    <div class="border-4 border-yellow-200 absolute top-10 bottom-10 left-10 right-10 z-0"></div>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 px-10">
+                <div class="mb-10">
+                <h2 class="font-bold uppercase text-2l ">Nom:</h2>
+                    <!-- Utiliser la classe pour la couleur du texte du nom en marron -->
+                    <h3 class="font-bold uppercase text-4xl  bg-yellow-300 nom-text">{{ produit.nom }}</h3>
+                
+                </div>
+
+                <div class="mb-10">
+                    <h4 class="font-bold uppercase text-2l ">Description:</h4>
+                    <h5 class="text-sm text-red-500 description-text">{{ produit.description }}</h5>
+                </div>
+                <div class="mb-10">
+                    <h4 class="font-bold uppercase text-2l ">Certif:</h4>
+                    <h5 class="text-sm text-red-500 description-text">{{ produit.certif }}</h5>
+                </div>
+                <div>
+                    <div class="inline-block align-bottom mr-5">
+                      
+                        <h4 class="font-bold uppercase text-3xl ">Prix:</h4>
+                        <!-- Ajout de la remise de 30% avec la couleur rouge et le texte barré -->
+                        <span class="text-3xl font-bold leading-none align-baseline price-text bg-brown-300 ">
+                            <span class="discount">{{ produit.prix }}</span> <!-- Prix barré -->
+                            {{ produit.prix * 0.3 }} <!-- Prix avec remise de 30% -->
+                        </span>
+                        <span class="text-2xl price-text leading-none align-baseline"> Dinar</span>
+                        
+                        <!-- Ajout du texte de la remise -->
+                        <p class="discount-text">Remise 30%</p>
+
+                    </div>
+
+
+                    
+
+                    <div class="inline-block align-bottom">
+                        <!-- Utiliser la classe pour la couleur du bouton "BUY NOW" -->
+                  <a href="{{ path("card_add", {'idp': produit.idp}) }}" class="bg-yellow-300 opacity-75 hover:opacity-100 text-yellow-900 hover:text-gray-900 rounded-full px-10 py-2 font-semibold buy-now-button flex items-center">
+     <i class="mdi mdi-cart -ml-2 mr-2"></i> ajouter au panier
+                            
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+<div class="inline-block align-bottom">
+    <!-- Utiliser la classe pour la couleur du bouton "EXPORTER PDF" -->
+    <a href="{{ path('PDF_Seance', {'idp': produit.idp}) }}" class="bg-blue-300 opacity-75 hover:opacity-100 text-blue-900 hover:text-gray-900 rounded-full px-10 py-2 font-semibold buy-now-button flex items-center">
+        <i class="mdi mdi-file-pdf -ml-2 mr-2"></i> Exporter en PDF
+    </a>
+</div>
+
+</div>
+
+<!-- BUY ME A BEER AND HELP SUPPORT OPEN-SOURCE RESOURCES -->
+
+{% endblock %}

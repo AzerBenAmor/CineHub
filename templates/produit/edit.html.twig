@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Produit{% endblock %}
+
+{% block body %}
+    <h1>Edit Produit</h1>
+
+    <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+        <table class="table table-bordered table-striped table-hover">
+            <tbody class="table-group-divider container-center">
+                <tr>
+                    <td>
+                        {{ include('produit/form.html.twig', {'button_label': 'Modifier'}) }}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        {{ include('produit/supprimer.html.twig') }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{{ path('app_produit_index') }}" class="btn btn-primary" style="margin-top: 10px;">
+    <i class="fas fa-arrow-left"></i> Retour à la liste
+</a>
+
+{% endblock %}

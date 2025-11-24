@@ -1,0 +1,307 @@
+{% extends 'baseFrontOffice.html.twig' %}
+
+{% block title %}Cards Produits{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('css1/card.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="..." crossorigin="anonymous">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block javascripts %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.6.0/mdb.min.js"></script>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="javascript" href="{{ asset('js/carousel.js') }}">
+{% endblock %}
+
+{% block body %}
+<div id="carouselExampleCaptions" class="carousel slide h-" data-mdb-ride="carousel" data-mdb-carousel-init data-mdb-touch="false">
+  <div class="carousel-indicators">
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCaptions"
+      data-mdb-slide-to="0"
+      class="active"
+      aria-current="true"
+      aria-label="Slide 1"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCaptions"
+      data-mdb-slide-to="1"
+      aria-label="Slide 2"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCaptions"
+      data-mdb-slide-to="2"
+      aria-label="Slide 3"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCaptions"
+      data-mdb-slide-to="3"
+      aria-label="Slide 4"
+    ></button>
+    <button
+      type="button"
+      data-mdb-target="#carouselExampleCaptions"
+      data-mdb-slide-to="4"
+      aria-label="Slide 5"
+    ></button>
+  </div>
+
+  <div class="carousel-inner w-auto">
+    <div class="carousel-item active ">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Wild Landscape">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>coffé au lait</h5>
+        <p></p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://media.istockphoto.com/id/1367344704/photo/close-up-of-potato-crisps-and-nachos-in-glass-bowl.jpg?s=2048x2048&w=is&k=20&c=r48tZErtFsF7PK7qMccJRFhriXa-8jb88NwxuNtwSYw=" class="d-block w-100" alt="Camera">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Second slide label</h5>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://media.istockphoto.com/id/927872820/fr/vectoriel/croquis-de-cuisine-mexicaine-et-des-boissons-vecteur-de-tequila-shot-et-burito-tacos.jpg?s=612x612&w=0&k=20&c=2PG2euVzLXACX0XBXnCOoPjZF42iFk4COGfE1l3aojQ=" class="d-block w-100" alt="Exotic Fruits">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Third slide label</h5>
+        <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://media.istockphoto.com/id/1369611559/fr/vectoriel/fran%C3%A7ais-de-p%C3%A2tisserie.jpg?s=2048x2048&w=is&k=20&c=mlqVIe-z7wJdBLiTkfZBMWg9Hto-7TbTJqawhnqVPnY=" class="d-block w-100" alt="Exotic Fruits">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Fourth slide label</h5>
+                <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur.</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://media.istockphoto.com/id/994162960/fr/vectoriel/mod%C3%A8le-de-fraise-tonique-vector-affiche-banni%C3%A8re.jpg?s=1024x1024&w=is&k=20&c=bTHL9V73QwVqeDeGjdGL1jcbpnGl9xYc5vWojHfFSe8=" class="d-block w-100" alt="Description de la cinquième image">
+      <div class="carousel-caption d-none d-md-block">
+        <h5>Cinquième titre de diapositive</h5>
+        <p>Description de la cinquième image.</p>
+      </div>
+    </div>
+  </div>
+  
+  <button class="carousel-control-prev" type="button" data-mdb-target="#carouselExampleCaptions" data-mdb-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-mdb-target="#carouselExampleCaptions" data-mdb-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<!-- component -->
+
+<!-- card -->
+<div class="flex justify-center">
+    <div class="card-container grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {% if produits is empty %}
+            <p>Aucun produit trouvé</p>
+        {% else %}
+            {% for produit in produits %}
+                <div class="relative max-w-sm min-w-[340px] bg-gray-100 shadow-md rounded-3xl p-2 mx-1 my-3 cursor-pointer">
+                    <div class="overflow-x-hidden rounded-2xl relative">
+                        {% if produit.image %}
+                            <img class="h-40 rounded-2xl w-full object-cover" src="{{ asset('uploads/images/' ~ produit.image) }}" alt="{{ produit.image }}">
+                        {% else %}
+                            <p>Aucune image</p>
+                        {% endif %}
+                        <p class="absolute right-2 top-2 bg-red-500 rounded-full p-2 cursor-pointer group">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:opacity-50 opacity-70" fill="none" viewBox="0 0 24 24" stroke="black">
+                                <!-- Votre icône de suppression ici -->
+                            </svg>
+                        </p>
+                    </div>
+                    <div class="mt-4 pl-2 mb-2 flex justify-between">
+                        <div>
+                            <p class="text-lg font-semibold text-gray-900 mb-0">{{ produit.nom }}</p>
+                            <p class="text-md text-gray-800 mt-0">{{ produit.prix }} €</p>
+                        </div>
+                        <div class="flex flex-col-reverse mb-1 mr-4 group cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:opacity-50 opacity-70" fill="none" viewBox="0 0 24 24" stroke="black">
+                                <!-- Votre autre icône ici -->
+                            </svg>
+                        </div>
+                    </div>
+                    <button class="px-3 py-1 bg-gradient-to-r from-pink-500 to-red-500 text-sm text-gray-900 font-semibold rounded hover:to-green-600 mt-2">
+                        <a href="{{ path('app_produit_cardbyid', {'idp': produit.idp}) }}" class="text-white">Voir Plus</a>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</div>
+
+<!-- Custom Pagination Design -->
+<nav aria-label="Page navigation">
+    <ul class="pagination justify-content-center">
+        {% set paginationData = pagination.getPaginationData() %}
+        {% for page in range(paginationData.first, paginationData.last) %}
+            {% if page == pagination.page %}
+                <li class="page-item active"><span class="page-link">{{ page }}</span></li>
+            {% else %}
+                <li class="page-item"><a class="page-link" href="{{ path('app_produit_card', {'page': page}) }}">{{ page }}</a></li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</nav>
+<!-- component -->
+<button
+  class="middle none center mr-4 rounded-lg bg-gradient-to-tr from-pink-600 to-pink-400 py-3 px-6 font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+  data-ripple-light="true"
+  data-dialog-target="animated-dialog"
+>
+  Open Dialog
+</button>
+<div
+  data-dialog-backdrop="animated-dialog"
+  data-dialog-backdrop-close="true"
+  class="pointer-events-none fixed inset-0 z-[999] grid h-screen w-screen place-items-center bg-black bg-opacity-60 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+>
+  <div
+    data-dialog="animated-dialog"
+    data-dialog-mount="opacity-100 translate-y-0 scale-100"
+    data-dialog-unmount="opacity-0 -translate-y-28 scale-90 pointer-events-none"
+    data-dialog-transition="transition-all duration-300"
+    class="relative m-4 w-2/5 min-w-[40%] max-w-[40%] rounded-lg bg-white font-sans text-base font-light leading-relaxed text-blue-gray-500 antialiased shadow-2xl"
+  >
+    <div class="flex shrink-0 items-center p-4 font-sans text-2xl font-semibold leading-snug text-blue-gray-900 antialiased">
+      Its a simple dialog.
+    </div>
+    <div class="relative border-t border-b border-t-blue-gray-100 border-b-blue-gray-100 p-4 font-sans text-base font-light leading-relaxed text-blue-gray-500 antialiased">
+     Bienvenue sur notre <strong>CinHub</strong> 
+
+Notre plateforme en ligne est bien plus qu'un simple magasin. Nous sommes un marché dynamique où les acheteurs et les vendeurs se rejoignent pour découvrir, acheter et vendre une grande variété de produits. Que vous soyez à la recherche d'articles uniques, de produits artisanaux faits à la main, ou des marques les plus populaires, vous les trouverez tous ici.
+    </div>
+    <div class="flex shrink-0 flex-wrap items-center justify-end p-4 text-blue-gray-500">
+      <button
+        data-ripple-dark="true"
+        data-dialog-close="true"
+        class="middle none center mr-1 rounded-lg py-3 px-6 font-sans text-xs font-bold uppercase text-red-500 transition-all hover:bg-red-500/10 active:bg-red-500/30 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+      >
+        Cancel
+      </button>
+      <button
+        data-ripple-light="true"
+        data-dialog-close="true"
+        class="middle none center rounded-lg bg-gradient-to-tr from-green-600 to-green-400 py-3 px-6 font-sans text-xs font-bold uppercase text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+      >
+        Confirm
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- from cdn -->
+<script src="https://unpkg.com/@material-tailwind/html@latest/scripts/dialog.js"></script>
+
+<!-- stylesheet -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/@material-tailwind/html@latest/styles/material-tailwind.css"
+/>
+
+<!-- component -->
+<script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.js" defer></script>
+<style>
+@import url(https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.min.css);
+@-webkit-keyframes fadeIn {
+  from { opacity:0 }
+  to { opacity:1 }
+}
+@keyframes fadeIn {
+  from { opacity:0 }
+  to { opacity:1 }
+}
+@-webkit-keyframes fadeInUp {
+  from { opacity:0; transform:translate3d(0,10%,0) }
+  to { opacity:1; transform:translate3d(0,0,0) }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translate3d(0,10%,0) }
+  to { opacity:1; transform:translate3d(0,0,0) }
+}
+dialog[open] { -webkit-animation-duration:0.3s; animation-duration:0.3s; -webkit-animation-fill-mode:both; animation-fill-mode:both; -webkit-animation-name:fadeInUp; animation-name:fadeInUp }
+dialog::backdrop { background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(3px); -webkit-animation-duration:0.3s; animation-duration:0.3s; -webkit-animation-fill-mode:both; animation-fill-mode:both; -webkit-animation-name:fadeIn; animation-name:fadeIn  }
+</style>
+
+<div  x-data="{showCookieBanner:true}">
+    <section class="w-full p-5 lg:px-24 absolute bottom-0 bg-gray-600" x-show="showCookieBanner">
+        <div class="md:flex items-center -mx-3">
+            <div class="md:flex-1 px-3 mb-5 md:mb-0">
+                <p class="text-center md:text-left text-white text-xs leading-tight md:pr-12">We and selected partners and related companies, use cookies and similar technologies as specified in our Cookies Policy. You agree to consent to the use of these technologies by clicking Accept, or by continuing to browse this website. You can learn more about how we use cookies and set cookie preferences in Settings.</p>
+            </div>
+            <div class="px-3 text-center">
+                <button id="btn" class="py-2 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded font-bold text-sm shadow-xl mr-3" @click.prevent="document.getElementById('cookiesModal').showModal()">Cookie settings</button>
+                <button id="btn" class="py-2 px-8 bg-green-400 hover:bg-green-500 text-white rounded font-bold text-sm shadow-xl" @click.prevent="showCookieBanner=!showCookieBanner">Accept cookies</button>
+            </div>
+        </div>
+    </section>
+    <dialog id="cookiesModal" class="h-auto w-11/12 md:w-1/2 bg-white overflow-hidden rounded-md p-0">
+        <div class="flex flex-col w-full h-auto">
+            <div class="flex w-full h-auto items-center px-5 py-3">
+                <div class="w-10/12 h-auto text-lg font-bold">
+                    Cookie settings
+                </div>
+                <div class="flex w-2/12 h-auto justify-end">
+                    <button @click.prevent="document.getElementById('cookiesModal').close();" class="cursor-pointer focus:outline-none text-gray-400 hover:text-gray-800">
+                        <i class="mdi mdi-close-circle-outline text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex w-full items-center bg-gray-100 border-b border-gray-200 px-5 py-3 text-sm">
+                <div class="flex-1">
+                    <p>Strictly necessary cookies</p>
+                </div>
+                <div class="w-10 text-right">
+                    <i class="mdi mdi-check-circle text-2xl text-green-400 leading-none"></i>
+                </div>
+            </div>
+            <div class="flex w-full items-center bg-gray-100 border-b border-gray-200 px-5 py-3 text-sm">
+                <div class="flex-1">
+                    <p>Cookies that remember your settings</p>
+                </div>
+                <div class="w-10 text-right">
+                    <i class="mdi mdi-check-circle text-2xl text-green-400 leading-none"></i>
+                </div>
+            </div>
+            <div class="flex w-full items-center bg-gray-100 border-b border-gray-200 px-5 py-3 text-sm">
+                <div class="flex-1">
+                    <p>Cookies that measure website use</p>
+                </div>
+                <div class="w-10 text-right">
+                    <i class="mdi mdi-check-circle text-2xl text-green-400 leading-none"></i>
+                </div>
+            </div>
+            <div class="flex w-full items-center bg-gray-100 border-b border-gray-200 px-5 py-3 text-sm">
+                <div class="flex-1">
+                    <p>Cookies that help with our communications and marketing</p>
+                </div>
+                <div class="w-10 text-right">
+                    <i class="mdi mdi-check-circle text-2xl text-green-400 leading-none"></i>
+                </div>
+            </div>
+            <div class="flex w-full px-5 py-3 justify-end">
+                <button @click.prevent="document.getElementById('cookiesModal').close();" class="py-2 px-8 bg-gray-800 hover:bg-gray-900 text-white rounded font-bold text-sm shadow-xl">Save settings</button>
+            </div>
+        </div>
+    </dialog>
+</div>
+
+
+
+{% endblock %}
